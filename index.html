@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rahul Racharla — Junior Project Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0d0d;
+      --surface: #151515;
+      --surface2: #1c1c1c;
+      --border: #2a2a2a;
+      --accent: #f0c040;
+      --accent2: #e87b35;
+      --text: #f0ede8;
+      --muted: #888;
+      --font-display: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: .35;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 5vw;
+      background: rgba(13,13,13,.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: .04em;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .875rem;
+      font-weight: 500;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 0 5vw;
+      gap: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* big decorative circle */
+    .hero::after {
+      content: '';
+      position: absolute;
+      right: -10vw;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 55vw;
+      height: 55vw;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      pointer-events: none;
+      animation: spin 40s linear infinite;
+    }
+
+    @keyframes spin { to { transform: translateY(-50%) rotate(360deg); } }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      font-size: .78rem;
+      font-weight: 500;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-eyebrow span.dot {
+      width: 6px; height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      display: inline-block;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .4; transform: scale(.6); }
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.8rem, 5.5vw, 5rem);
+      line-height: 1.05;
+      letter-spacing: -.02em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 420px;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .badge {
+      padding: .35rem .9rem;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: .78rem;
+      color: var(--muted);
+      letter-spacing: .04em;
+    }
+
+    .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn {
+      padding: .75rem 1.8rem;
+      border-radius: 8px;
+      font-family: var(--font-body);
+      font-size: .875rem;
+      font-weight: 500;
+      letter-spacing: .04em;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform .18s, box-shadow .18s;
+      display: inline-block;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0d0d0d;
+      box-shadow: 0 0 28px rgba(240,192,64,.25);
+    }
+
+    .btn-primary:hover { box-shadow: 0 0 40px rgba(240,192,64,.4); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover { border-color: var(--muted); }
+
+    /* ── PHOTO CARD ── */
+    .hero-photo-wrap {
+      display: flex;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .photo-card {
+      position: relative;
+      width: clamp(240px, 30vw, 380px);
+    }
+
+    .photo-card::before {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2), transparent 60%);
+      z-index: -1;
+    }
+
+    .photo-card img {
+      width: 100%;
+      border-radius: 18px;
+      display: block;
+      object-fit: cover;
+      aspect-ratio: 4/5;
+      filter: grayscale(20%);
+      transition: filter .3s;
+    }
+
+    .photo-card:hover img { filter: grayscale(0%); }
+
+    .photo-tag {
+      position: absolute;
+      bottom: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: .5rem 1.2rem;
+      font-size: .78rem;
+      font-weight: 500;
+      letter-spacing: .06em;
+      white-space: nowrap;
+      color: var(--accent);
+    }
+
+    /* ── SANSKRIT BANNER ── */
+    .sanskrit-banner {
+      text-align: center;
+      padding: 2.4rem 5vw;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      font-size: clamp(.95rem, 2vw, 1.2rem);
+      color: var(--muted);
+      letter-spacing: .12em;
+    }
+
+    .sanskrit-banner strong { color: var(--accent); font-weight: 500; }
+
+    /* ── SECTION WRAPPER ── */
+    .section {
+      padding: 6rem 5vw;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: .6rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      letter-spacing: -.02em;
+      margin-bottom: 3rem;
+    }
+
+    /* ── ABOUT GRID ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .about-text {
+      grid-column: 1 / -1;
+      font-size: 1.05rem;
+      color: rgba(240,237,232,.75);
+      max-width: 680px;
+      line-height: 1.8;
+      font-weight: 300;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem 1.8rem;
+      transition: border-color .2s, transform .2s;
+    }
+
+    .info-card:hover {
+      border-color: rgba(240,192,64,.3);
+      transform: translateY(-3px);
+    }
+
+    .info-card .label {
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: .4rem;
+    }
+
+    .info-card .value {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    /* ── JOURNEY TIMELINE ── */
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 8px; bottom: 8px;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--accent), var(--accent2), transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2.5rem;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -2rem;
+      top: 8px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      transform: translateX(-4px);
+    }
+
+    .timeline-date {
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: .3rem;
+    }
+
+    .timeline-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: .35rem;
+    }
+
+    .timeline-desc {
+      font-size: .9rem;
+      color: var(--muted);
+      font-weight: 300;
+    }
+
+    /* ── GOALS ── */
+    .goals-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .goal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem 1.6rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      transition: border-color .2s, transform .2s;
+    }
+
+    .goal-card:hover {
+      border-color: rgba(240,192,64,.3);
+      transform: translateY(-3px);
+    }
+
+    .goal-icon {
+      font-size: 1.4rem;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    .goal-text { font-size: .9rem; color: rgba(240,237,232,.8); font-weight: 300; }
+    .goal-text strong { color: var(--text); font-weight: 500; display: block; margin-bottom: .2rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 3rem 5vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-copy {
+      font-size: .8rem;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .footer-links a {
+      font-size: .8rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      transition: color .2s;
+    }
+
+    .footer-links a:hover { color: var(--accent); }
+
+    /* ── DIVIDER ── */
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── FADE-IN ANIMATION ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 7rem;
+        padding-bottom: 4rem;
+      }
+
+      .hero::after { display: none; }
+
+      .hero-photo-wrap { order: -1; }
+
+      .photo-card { width: 200px; }
+
+      .hero-sub { margin: 0 auto 2rem; }
+
+      .hero-badges, .btn-group { justify-content: center; }
+
+      .about-grid { grid-template-columns: 1fr; }
+
+      footer { justify-content: center; text-align: center; }
+
+      nav { padding: 1rem 5vw; }
+
+      .nav-links { gap: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">RR.</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#journey">Journey</a></li>
+      <li><a href="#goals">Goals</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="dot"></span>
+        Available for opportunities
+      </div>
+      <h1>
+        Hi, I'm<br>
+        <em>Rahul Racharla</em>
+      </h1>
+      <p class="hero-sub">
+        Junior Project Manager at FynTune · Based in Maharashtra, India · Passionate about learning systems that work and learning things that matter.
+      </p>
+      <div class="hero-badges">
+        <span class="badge">Project Management</span>
+        <span class="badge">Business Analyst</span>
+        <span class="badge">Maharashtra, India 🇮🇳</span>
+      </div>
+      <div class="btn-group">
+        <a href="https://github.com/RahulRacharla28" target="_blank" class="btn btn-primary">View GitHub</a>
+        <a href="#about" class="btn btn-ghost">Learn More ↓</a>
+      </div>
+    </div>
+
+    <div class="hero-photo-wrap">
+      <div class="photo-card">
+        <img src="photo.png" alt="Rahul Racharla" />
+        <div class="photo-tag">📍 Maharashtra, India</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SANSKRIT BANNER -->
+  <div class="sanskrit-banner">
+    <strong>॥ श्री ॥</strong> &nbsp;&nbsp; <br> <strong>॥ जय जय रघुवीर समर्थ ॥</strong>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="section-label fade-up">Who I am</div>
+    <h2 class="section-title fade-up">About Me</h2>
+
+    <div class="about-grid">
+      <p class="about-text fade-up">
+         My journey into tech wasn't straight — and that's what makes it mine. I started with a 
+  BMS in Marketing, then built my career in client success at Sterling - A First Advantage Company, where I spent years 
+  understanding business operations and people. But I always felt pulled toward tech. So I 
+  took the leap — completed a Business Analyst course, and joined FynTune as a Junior Project 
+  Manager. It came with a pay cut and starting over, but it came with purpose too. Today I'm 
+  building the career I actually want, one project and one line of code at a time.
+      </p>
+
+      <div class="info-card fade-up">
+        <div class="label">Full Name</div>
+        <div class="value">Rahul Racharla</div>
+      </div>
+
+      <div class="info-card fade-up">
+        <div class="label">Location</div>
+        <div class="value">Maharashtra, India 🇮🇳</div>
+      </div>
+
+      <div class="info-card fade-up">
+        <div class="label">Current Role</div>
+        <div class="value">Junior Project Manager · FynTune</div>
+      </div>
+
+      <div class="info-card fade-up">
+        <div class="label">Education</div>
+        <div class="value">BMS in Marketing</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- JOURNEY TIMELINE -->
+  <section class="section" id="journey">
+    <div class="section-label fade-up">My Story</div>
+    <h2 class="section-title fade-up">The Journey So Far</h2>
+
+    <div class="timeline">
+      <div class="timeline-item fade-up">
+        <div class="timeline-date">Education</div>
+        <div class="timeline-title">BMS in Marketing</div>
+        <div class="timeline-desc">Completed graduation in BMS (Bachelor of Management Studies) with a focus on Marketing. Built a strong foundation in business thinking and communication.</div>
+      </div>
+
+      <div class="timeline-item fade-up">
+        <div class="timeline-date">Professional</div>
+        <div class="timeline-title">Client Success Associate · First Advantage</div>
+        <div class="timeline-desc">Gained professional experience in client management and success operations, sharpening my communication and problem-solving skills.</div>
+      </div>
+
+      <div class="timeline-item fade-up">
+        <div class="timeline-date">Present</div>
+        <div class="timeline-title">Junior Project Manager · FynTune</div>
+        <div class="timeline-desc">Currently working as a Junior Project Manager, coordinating projects and workflows while continuing to grow in the tech industry.</div>
+      </div>
+
+      <div class="timeline-item fade-up">
+        <div class="timeline-date">July 9, 2025</div>
+        <div class="timeline-title">Started Learning Business Analyst and Project Management</div>
+        <div class="timeline-desc">Began my self-learning journey in Business Analyst and Project Management — UI, Documentation, Basic Coding with AI and beyond. Built my first website from scratch.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- GOALS -->
+  <section class="section" id="goals">
+    <div class="section-label fade-up">What drives me</div>
+    <h2 class="section-title fade-up">Goals & Interests</h2>
+
+    <div class="goals-list">
+      <div class="goal-card fade-up">
+        <div class="goal-icon">🎯</div>
+        <div class="goal-text">
+          <strong>Become a Business Analyst</strong>
+          Bridging the gap between business needs and tech solutions through data and insight..
+        </div>
+      </div>
+
+      <div class="goal-card fade-up">
+        <div class="goal-icon">📈</div>
+        <div class="goal-text">
+          <strong>Excel in Project Management</strong>
+          Leading projects end-to-end — on time, on budget, and with happy stakeholders.
+        </div>
+      </div>
+
+      <div class="goal-card fade-up">
+        <div class="goal-icon">🌐</div>
+        <div class="goal-text">
+          <strong>Blend Tech + Business</strong>
+          Using my marketing background and growing tech skills to create real business impact.
+        </div>
+      </div>
+
+      <div class="goal-card fade-up">
+        <div class="goal-icon">📚</div>
+        <div class="goal-text">
+          <strong>Never Stop Learning</strong>
+          New skills, new tools, new perspectives — always curious, always growing.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-copy">© 2025 Rahul Racharla · All rights reserved.</div>
+    <div class="footer-links">
+      <a href="https://github.com/RahulRacharla28" target="_blank">GitHub</a>
+      <a href="https://www.youtube.com/@CodeWithharry" target="_blank">Fav Channel</a>
+    </div>
+  </footer>
+
+  <!-- SCROLL ANIMATIONS -->
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, i * 80);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
